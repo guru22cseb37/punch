@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FRIEND PUNCH — Arcade Punching Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell" class="game-shell">
+    <!-- Top Arcade HUD -->
+    <header class="hud-header">
+      <div class="brand">
+        <span class="brand-badge">ARCADE</span>
+        <h1 class="game-title">FRIEND <span>PUNCH</span></h1>
+      </div>
+
+      <div class="hud-controls">
+        <select id="mode-select" class="icon-btn mode-select" aria-label="Select Game Mode">
+          <option value="arcade">⏱️ 60s Arcade</option>
+          <option value="zen">🧘 Zen Mode (∞)</option>
+          <option value="ninja">🥷 Fruit Ninja</option>
+        </select>
+
+        <button id="upload-btn" class="icon-btn" type="button" title="Upload Friend's Photo">
+          <span class="btn-icon">📷</span>
+          <span class="btn-label">Upload Photo</span>
+        </button>
+        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+
+        <button id="mute-btn" class="icon-btn" type="button" title="Toggle Sound" aria-pressed="false">
+          <span class="btn-icon" id="mute-icon">🔊</span>
+        </button>
+
+        <button id="pause-btn" class="icon-btn" type="button" title="Pause / Resume" disabled>
+          <span class="btn-icon" id="pause-icon">⏸️</span>
+        </button>
+
+        <button id="fullscreen-btn" class="icon-btn" type="button" title="Toggle Fullscreen">
+          <span class="btn-icon">⛶</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scoreboard Strip -->
+    <section class="scoreboard" aria-label="Game Stats">
+      <div class="stat-card timer-card" id="timer-card">
+        <span class="stat-label">TIME</span>
+        <span class="stat-value" id="timer-display">60</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">PUNCHES</span>
+        <span class="stat-value" id="score-display">0</span>
+      </div>
+      <div class="stat-card combo-card" id="combo-card">
+        <span class="stat-label">COMBO</span>
+        <span class="stat-value" id="combo-display">0x</span>
+      </div>
+      <div class="stat-card best-card">
+        <span class="stat-label">BEST</span>
+        <span class="stat-value" id="best-display">0</span>
+      </div>
+    </section>
+
+    <!-- Main Arena -->
+    <main class="arena" id="arena">
+      <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+      <!-- Damage Stage Indicator -->
+      <div class="stage-pill" id="stage-pill">STAGE 1 · FRESH</div>
+
+      <!-- Target Container -->
+      <div class="target-stage" id="target-stage">
+        <div class="target-ring" id="target-ring">
+          <div class="target-wrapper" id="target-wrapper" role="button" tabindex="0" aria-label="Punch target">
+            <img id="friend-photo" src="assets/default.jpeg" alt="Friend target" draggable="false" />
+
+            <!-- Non-destructive progressive damage overlays -->
+            <div class="damage-layer" id="damage-layer" aria-hidden="true">
+              <!-- Stage 2: Slap mark & band-aid -->
+              <div class="dmg-item dmg-slap"></div>
+              <div class="dmg-item dmg-bandaid"></div>
+              <div class="dmg-item dmg-sweat">💧</div>
+
+              <!-- Stage 3: Black eye & bump -->
+              <div class="dmg-item dmg-bruise"></div>
+              <div class="dmg-item dmg-bump"></div>
+              <div class="dmg-item dmg-dizzy">💫</div>
+
+              <!-- Stage 4: Comic KO aura & steam -->
+              <div class="dmg-item dmg-steam-left">💨</div>
+              <div class="dmg-item dmg-steam-right">💨</div>
+              <div class="dmg-item dmg-ko-stars">⭐💥⭐</div>
+            </div>
+          </div>
+
+          <!-- Boxing Glove Animation -->
+          <div class="glove glove-left" id="glove-left" aria-hidden="true">🥊</div>
+          <div class="glove glove-right" id="glove-right" aria-hidden="true">🥊</div>
+        </div>
+
+        <!-- Floating Comic Popups Container -->
+        <div class="popups-layer" id="popups-layer" aria-hidden="true"></div>
+
+        <!-- Funny Friend Speech Bubble -->
+        <div class="speech-bubble hidden" id="speech-bubble" aria-hidden="true">Bro why?!</div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay-screen hidden" id="pause-overlay">
+        <div class="overlay-card">
+          <h2>PAUSED</h2>
+          <p>Take a breather, champ.</p>
+          <button id="resume-btn" class="primary-btn" type="button">RESUME</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Action Controls -->
+    <footer class="controls-bar">
+      <!-- Funny Weapon Selector -->
+      <div class="weapon-bar" role="group" aria-label="Choose Punching Tool">
+        <button class="weapon-btn active" data-weapon="glove" type="button" title="Boxing Glove">🥊 Glove</button>
+        <button class="weapon-btn" data-weapon="slipper" type="button" title="Flying Slipper">🩴 Slipper</button>
+        <button class="weapon-btn" data-weapon="fish" type="button" title="Slap Fish">🐟 Fish</button>
+        <button class="weapon-btn" data-weapon="pan" type="button" title="Frying Pan">🍳 Pan</button>
+        <button class="weapon-btn" data-weapon="chicken" type="button" title="Rubber Chicken">🐔 Chicken</button>
+      </div>
+
+      <button id="punch-btn" class="punch-btn" type="button">
+        <span class="punch-btn-text">PUNCH!</span>
+        <span class="punch-btn-sub">CLICK · TAP · SPACEBAR</span>
+      </button>
+
+      <div class="secondary-actions">
+        <button id="start-btn" class="action-btn start-btn" type="button">START GAME</button>
+        <button id="restart-btn" class="action-btn restart-btn" type="button">RESTART</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="modal-backdrop hidden" id="gameover-modal" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+    <div class="modal-card">
+      <div class="new-record-badge hidden" id="new-record-badge">NEW BEST SCORE!</div>
+      <h2 id="gameover-title" class="modal-title">TIME'S UP!</h2>
+      <p class="performance-msg" id="performance-msg">Warm-up specialist!</p>
+
+      <div class="results-grid">
+        <div class="result-box">
+          <span class="result-label">TOTAL PUNCHES</span>
+          <span class="result-num" id="final-punches">0</span>
+        </div>
+        <div class="result-box">
+          <span class="result-label">HIGHEST COMBO</span>
+          <span class="result-num" id="final-combo">0x</span>
+        </div>
+        <div class="result-box">
+          <span class="result-label">BEST SCORE</span>
+          <span class="result-num" id="final-best">0</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="play-again-btn" class="primary-btn" type="button">PLAY AGAIN</button>
+        <button id="share-btn" class="secondary-btn" type="button">SHARE SCORE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

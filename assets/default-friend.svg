@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#3a2a1d" />
+      <stop offset="100%" stop-color="#14110f" />
+    </radialGradient>
+    <radialGradient id="skin" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ffdbac" />
+      <stop offset="100%" stop-color="#e0ac69" />
+    </radialGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg)" />
+  <!-- Shoulders -->
+  <path d="M50 300 C50 230, 250 230, 250 300 Z" fill="#e63946" />
+  <path d="M115 245 L150 280 L185 245 Z" fill="#ffffff" />
+  <!-- Neck -->
+  <rect x="125" y="195" width="50" height="55" rx="15" fill="#d99b52" />
+  <!-- Ears -->
+  <circle cx="72" cy="145" r="20" fill="#e0ac69" />
+  <circle cx="228" cy="145" r="20" fill="#e0ac69" />
+  <!-- Head -->
+  <ellipse cx="150" cy="140" rx="76" ry="88" fill="url(#skin)" />
+  <!-- Hair -->
+  <path d="M74 125 C72 60, 228 60, 226 125 C215 90, 185 78, 150 78 C115 78, 85 90, 74 125 Z" fill="#2b1e16" />
+  <!-- Eyebrows -->
+  <path d="M102 112 Q118 103 132 112" stroke="#2b1e16" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M168 112 Q182 103 198 112" stroke="#2b1e16" stroke-width="6" stroke-linecap="round" fill="none" />
+  <!-- Eyes -->
+  <ellipse cx="118" cy="132" rx="12" ry="14" fill="#ffffff" />
+  <ellipse cx="182" cy="132" rx="12" ry="14" fill="#ffffff" />
+  <circle cx="120" cy="133" r="6" fill="#1d1d1d" />
+  <circle cx="180" cy="133" r="6" fill="#1d1d1d" />
+  <circle cx="122" cy="130" r="2" fill="#ffffff" />
+  <circle cx="182" cy="130" r="2" fill="#ffffff" />
+  <!-- Nose -->
+  <path d="M150 135 L142 162 L156 164" stroke="#c68642" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <!-- Smug grin -->
+  <path d="M122 184 Q150 202 178 184" stroke="#5a2d18" stroke-width="5" stroke-linecap="round" fill="none" />
+</svg>
